@@ -1,0 +1,117 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{geometry}
+\usepackage{csvsimple}
+\geometry{a4paper, margin=2.5cm}
+
+\begin{document}
+\shorthandoff{"} 
+
+\csvreader[
+    head=true,
+    separator=semicolon
+]{dane_latex.csv}{1=\Miasto, 2=\DataZawarcia, 3=\Zleceniodawca, 4=\ZleceniodawcaAdres, 5=\Imie, 6=\Nazwisko, 7=\Adres, 8=\DataOd, 9=\DataDo, 10=\Czynnosci, 11=\Stawka, 12=\StawkaSlownie, 13=\DzienWyplaty, 14=\DniWypowiedzenia}
+{
+    \newpage
+    \begin{center}
+        \textbf{\Large UMOWA ZLECENIE}
+    \end{center}
+
+    \vspace{0.5cm}
+
+    \noindent
+    Zawarta w \textbf{\Miasto} dnia \textbf{\DataZawarcia}
+
+    \vspace{0.5cm}
+
+    \noindent
+    między \textbf{\Zleceniodawca}, \textbf{\ZleceniodawcaAdres} \\
+    \begin{center}
+        (imię i nazwisko, nazwa i adres Zleceniodawcy)
+    \end{center}
+
+    \vspace{0.5cm}
+
+    \noindent
+    a \textbf{\Imie{} \Nazwisko}, adres: \textbf{\Adres} \\
+    \begin{center}
+        (imię i nazwisko adres zamieszkania Zleceniobiorcy)
+    \end{center}
+
+    \vspace{1cm}
+
+    \begin{center}
+        \textbf{§ 1}
+    \end{center}
+    Umowa zostaje zawarta na okres od \textbf{\DataOd} do \textbf{\DataDo}
+
+    \begin{center}
+        \textbf{§ 2}
+    \end{center}
+    Zleceniodawca zleca a Zleceniobiorca zobowiązuje się do wykonania czynności polegających na: \\
+    \textbf{\Czynnosci}
+
+    \begin{center}
+        \textbf{§ 3}
+    \end{center}
+    1. Za wykonanie czynności o których mowa w § 2, Wykonawca otrzyma wynagrodzenie za każdą godzinę wykonania zlecenia w wysokości \textbf{\Stawka} zł brutto \\
+    (słownie \textbf{\StawkaSlownie} zł brutto)
+
+    2. Zapłata wynagrodzenia nastąpi najpóźniej do \textbf{\DzienWyplaty} dnia miesiąca następującego po miesiącu wykonania zlecenia.
+
+    \begin{center}
+        \textbf{§ 4}
+    \end{center}
+    Zleceniobiorca zobowiązany jest do prowadzenia ewidencji ilości godzin wykonywanego zlecenia. Zleceniobiorca najpóźniej w ostatnim dniu miesiąca przekazuje Zleceniodawcy ewidencję ilości godzin wykonywanego zlecenia.
+
+    \begin{center}
+        \textbf{§ 5}
+    \end{center}
+    Zleceniobiorca zobowiązuje się do zachowania w tajemnicy wszelkich informacji, danych i materiałów uzyskanych w związku z wykonywanym zleceniem.
+
+    \begin{center}
+        \textbf{§ 6}
+    \end{center}
+    Powierzenie przez Zleceniobiorcę czynności wymienionych w niniejszej umowie osobie trzeciej wymaga pisemnej zgody Zleceniodawcy.
+
+    \begin{center}
+        \textbf{§ 7}
+    \end{center}
+    Każda ze stron może niniejszą umowę wypowiedzieć za \textbf{\DniWypowiedzenia} dniowym okresem wypowiedzenia.
+
+    \begin{center}
+        \textbf{§ 8}
+    \end{center}
+    W sprawach nieuregulowanych w niniejszej umowie mają zastosowanie przepisy Kodeksu cywilnego.
+
+    \begin{center}
+        \textbf{§ 9}
+    \end{center}
+    Wszelkie zmiany niniejszej umowy wymagają zgody obu Stron i zachowania formy pisemnej pod rygorem nieważności.
+
+    \begin{center}
+        \textbf{§ 10}
+    \end{center}
+    Umowę sporządzono w dwóch jednobrzmiących egzemplarzach, po jednym egzemplarzu dla każdej ze Stron.
+
+    \vspace{2cm}
+
+    \noindent
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \dotfill \\
+        (podpis Zleceniobiorcy)
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \dotfill \\
+        (podpis Zleceniodawcy)
+    \end{minipage}
+
+    \newpage
+}
+
+\end{document}

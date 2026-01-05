@@ -1,0 +1,4 @@
+Miasto,DataZawarcia,Zleceniodawca,ZleceniodawcaAdres,Imie,Nazwisko,Adres,DataOd,DataDo,Czynnosci,Stawka,StawkaSlownie,DzienWyplaty,DniWypowiedzenia
+Warszawa,2025-12-01,"Firma XYZ sp. z o.o.","ul. Prosta 1, 00-001 Warszawa",Jan,Kowalski,"ul. Długa 5, 02-345 Warszawa",2026-01-01,2026-12-31,"programowanie aplikacji webowych, testowanie kodu",100.00,"sto złotych",10,7
+Kraków,2025-12-05,"Software House SA","ul. Krótka 2, 30-002 Kraków",Anna,Nowak,"ul. Szeroka 10, 31-456 Kraków",2026-02-01,2026-06-30,"tworzenie dokumentacji technicznej, szkolenie użytkowników",80.50,"osiemdziesiąt złotych 50/100",15,14
+Gdańsk,2025-12-10,"StartUp Północ","al. Grunwaldzka 50, 80-244 Gdańsk",Piotr,Wiśniewski,"ul. Morska 3, 81-001 Gdynia",2026-01-15,2026-04-15,"analiza danych, raportowanie",120.00,"sto dwadzieścia złotych",5,3
