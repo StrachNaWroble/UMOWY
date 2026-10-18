@@ -1,72 +1,72 @@
-# Generator Umów Zlecenia (LaTeX + Python)
+# LaTeX Contract Generator (LaTeX + Python)
 
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
 [![LaTeX](https://img.shields.io/badge/LaTeX-pdflatex-green.svg)](https://www.latex-project.org/)
 [![Status](https://img.shields.io/badge/Status-Active-brightgreen.svg)]()
 
-Narzędzie do automatycznego, wsadowego generowania gotowych do druku i podpisu umów zlecenia w formacie PDF na podstawie danych z pliku CSV.
+An automated utility for batch generation of print-and-sign ready mandate contracts (*umowa zlecenia*) in PDF format from tabular CSV data.
 
-Projekt łączy bibliotekę **Python (pandas)** do ekstrakcji, sanityzacji znaków specjalnych i formatowania danych z systemem składu tekstu **LaTeX (pdflatex)** w celu uzyskania profesjonalnego, powtarzalnego układu dokumentów prawnych.
-
----
-
-## Główne Funkcjonalności
-
-- **Wsadowe generowanie umów**: automatyczne tworzenie wielu umów z jednego pliku danych w ramach jednego przebiegu.
-- **Optymalizacja typograficzna**: każda wygenerowana umowa mieści się precyzyjnie na pojedynczej stronie A4 (brak wiszących nagłówków, brak zbędnych pustych stron).
-- **Sanityzacja danych pod kątem LaTeX-a**: skrypt w Pythonie automatycznie zabezpiecza znaki specjalne (`&`, `%`, `$`, `#`, `_`, `~`, `^`) oraz eliminuje konflikty separatorów.
-- **Formatowanie walutowe**: automatyczne formatowanie stawek godzinowych do 2 miejsc po przecinku (np. `100,00 zł`) zgodnie z polskimi normami.
-- **Zgodność z Kodeksem cywilnym**: treść umowy zawiera wszystkie standardowe klauzule (przedmiot zlecenia, stawkę godzinową, termin wypłaty, ewidencję godzin, poufność, okres wypowiedzenia).
+The project pairs **Python (pandas)** for data extraction, LaTeX character escaping, and currency formatting with the **LaTeX (pdflatex)** typesetting engine to achieve consistent, professional legal document layouts.
 
 ---
 
-## Struktura Projektu
+## Key Features
+
+- **Batch Generation**: Generates multiple personalized contracts from a single CSV file in a single run.
+- **Typographic & Layout Optimization**: Formatted so that each contract fits cleanly on a single A4 page, preventing orphaned headings and eliminating unnecessary blank pages.
+- **LaTeX Data Sanitization**: The Python preprocessing script automatically escapes reserved LaTeX characters (`&`, `%`, `$`, `#`, `_`, `~`, `^`) and avoids delimiter conflicts.
+- **Currency & Legal Standards**: Formats hourly rates to two decimal places (`100,00 zł`) and includes standard statutory clauses complying with the Polish Civil Code (*Kodeks cywilny*).
+- **Automated Pipeline**: A single shell script (`run.sh`) handles data preprocessing, LaTeX compilation, and error handling.
+
+---
+
+## Project Structure
 
 ```text
 Contracts_generator/
-├── dane.csv            # Główny plik wejściowy z danymi umów
-├── dane_latex.csv      # Wygenerowany plik pośredni dla LaTeX-a (separator ;)
-├── generate.tex        # Szablon dokumentu umowy w LaTeX-u (csvsimple)
-├── prepare_data.py     # Skrypt przetwarzający, formatujący i sanityzujący dane
-├── run.sh              # Skrypt automatyzujący cały proces jednym poleceniem
-├── requirements.txt    # Zależności środowiska Python (pandas)
-├── .gitignore          # Reguły ignorowania plików tymczasowych kompilacji
-└── README.md           # Dokumentacja projektu
+├── dane.csv            # Primary input CSV with contractor and contract data
+├── dane_latex.csv      # Generated intermediate CSV for LaTeX (semicolon-delimited)
+├── generate.tex        # LaTeX document template (csvsimple)
+├── prepare_data.py     # Python data preprocessing and sanitization script
+├── run.sh              # Shell script automating the entire pipeline
+├── requirements.txt    # Python dependencies (pandas)
+├── .gitignore          # Rules ignoring LaTeX auxiliary build artifacts
+└── README.md           # Project documentation
 ```
 
 ---
 
-## Struktura Pliku `dane.csv`
+## CSV Data Schema (`dane.csv`)
 
-Plik `dane.csv` zawiera nagłówki kolumn oraz wiersze z parametrami poszczególnych umów:
+The input file `dane.csv` contains headers and data rows for each contract to be generated:
 
-| Kolumna | Typ | Opis | Przykład |
+| Column | Type | Description | Example |
 | :--- | :--- | :--- | :--- |
-| `Miasto` | Tekst | Miejscowość zawarcia umowy | `Warszawa` |
-| `DataZawarcia` | Data | Data zawarcia umowy (RRRR-MM-DD) | `2025-12-01` |
-| `Zleceniodawca` | Tekst | Nazwa firmy lub imię i nazwisko Zleceniodawcy | `Firma XYZ sp. z o.o.` |
-| `ZleceniodawcaAdres` | Tekst | Adres siedziby Zleceniodawcy | `ul. Prosta 1, 00-001 Warszawa` |
-| `Imie` | Tekst | Imię Zleceniobiorcy | `Jan` |
-| `Nazwisko` | Tekst | Nazwisko Zleceniobiorcy | `Kowalski` |
-| `Adres` | Tekst | Adres zamieszkania Zleceniobiorcy | `ul. Długa 5, 02-345 Warszawa` |
-| `DataOd` | Data | Data rozpoczęcia wykonywania zlecenia | `2026-01-01` |
-| `DataDo` | Data | Data zakończenia wykonywania zlecenia | `2026-12-31` |
-| `Czynnosci` | Tekst | Zakres i przedmiot zlecenia | `programowanie aplikacji webowych, testowanie kodu` |
-| `Stawka` | Liczba | Stawka godzinowa brutto | `100.00` |
-| `StawkaSlownie` | Tekst | Stawka zapisana słownie | `sto złotych` |
-| `DzienWyplaty` | Liczba | Dzień miesiąca, do którego następuje wypłata | `10` |
-| `DniWypowiedzenia` | Liczba | Długość okresu wypowiedzenia w dniach | `7` |
+| `Miasto` | Text | Town or city where the contract is concluded | `Warszawa` |
+| `DataZawarcia` | Date | Contract execution date (`YYYY-MM-DD`) | `2025-12-01` |
+| `Zleceniodawca` | Text | Client company name or individual full name | `Firma XYZ sp. z o.o.` |
+| `ZleceniodawcaAdres` | Text | Client registered address | `ul. Prosta 1, 00-001 Warszawa` |
+| `Imie` | Text | Contractor's first name | `Jan` |
+| `Nazwisko` | Text | Contractor's last name | `Kowalski` |
+| `Adres` | Text | Contractor's residential address | `ul. Długa 5, 02-345 Warszawa` |
+| `DataOd` | Date | Contract start date (`YYYY-MM-DD`) | `2026-01-01` |
+| `DataDo` | Date | Contract end date (`YYYY-MM-DD`) | `2026-12-31` |
+| `Czynnosci` | Text | Scope of work / assigned tasks | `programowanie aplikacji webowych, testowanie kodu` |
+| `Stawka` | Number | Gross hourly rate | `100.00` |
+| `StawkaSlownie` | Text | Hourly rate spelled out in words | `sto złotych` |
+| `DzienWyplaty` | Number | Day of the month for monthly payment | `10` |
+| `DniWypowiedzenia` | Number | Termination notice period in days | `7` |
 
 ---
 
-## Wymagania
+## Requirements
 
-1. **Python 3.8+** z zainstalowaną biblioteką `pandas`:
+1. **Python 3.8+** with the `pandas` package:
    ```bash
    pip install -r requirements.txt
    ```
 
-2. **Dystrybucja LaTeX** z kompilatorem `pdflatex` i pakietami obsługi języka polskiego oraz `csvsimple`:
+2. **LaTeX Distribution** with `pdflatex`, `csvsimple`, and Polish language support (`babel-polish`):
    - **Ubuntu / Debian**:
      ```bash
      sudo apt update && sudo apt install -y texlive-latex-base texlive-latex-extra texlive-lang-polish
@@ -76,43 +76,33 @@ Plik `dane.csv` zawiera nagłówki kolumn oraz wiersze z parametrami poszczegól
      sudo dnf install texlive-scheme-medium texlive-babel-polish
      ```
    - **macOS**: MacTeX (`brew install --cask mactex`)
-   - **Windows**: MiKTeX lub TeX Live
+   - **Windows**: MiKTeX or TeX Live
 
 ---
 
-## Uruchomienie
+## Usage
 
-### Sposób 1: Skrypt automatyczny (zalecany)
+### Option 1: Automated Script (Recommended)
 
-Wystarczy nadać uprawnienia wykonawcze (jeśli nie zostały nadane) i uruchomić skrypt `run.sh`:
+Make `run.sh` executable (if not already set) and run it:
 
 ```bash
 chmod +x run.sh
 ./run.sh
 ```
 
-Skrypt automatycznie:
-1. Przetworzy `dane.csv` na bezpieczny plik `dane_latex.csv`.
-2. Skompiluje szablon `generate.tex` przy użyciu `pdflatex`.
-3. Utworzy gotowy dokument **`generate.pdf`** zawierający wszystkie wygenerowane umowy.
+The script will:
+1. Process `dane.csv` into a sanitized `dane_latex.csv`.
+2. Compile `generate.tex` using `pdflatex`.
+3. Produce the final PDF file **`generate.pdf`** containing all generated contracts.
 
-### Sposób 2: Ręczne uruchomienie krok po kroku
+### Option 2: Step-by-Step Manual Execution
 
-1. Przetworzenie danych:
+1. Preprocess data:
    ```bash
    python3 prepare_data.py --input dane.csv --output dane_latex.csv
    ```
-2. Kompilacja dokumentu PDF:
+2. Compile the LaTeX document:
    ```bash
    pdflatex -interaction=nonstopmode generate.tex
    ```
-
----
-
-## English Summary
-
-**LaTeX Contract Generator** is an automated utility for batch generation of Polish mandate contracts (*umowa zlecenia*) in PDF format based on tabular CSV data. 
-
-- **Pipeline**: Reads CSV records using Python (`pandas`), sanitizes LaTeX-reserved characters, formats numeric currency fields, and injects data into a modular LaTeX template via `csvsimple`.
-- **Layout**: Designed to produce clean, single-page legal contracts per record without awkward line wraps or orphaned sections.
-- **Portability**: Fully automated with a shell entrypoint (`run.sh`).
