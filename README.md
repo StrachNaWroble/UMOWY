@@ -6,6 +6,8 @@
 
 An automated utility for batch generation of print-and-sign ready mandate contracts (*umowa zlecenia*) in PDF format from tabular CSV data.
 
+> **Note:** This generator is specifically tailored for **Polish contract data** (*umowa zlecenie*), adhering to Polish statutory standards (*Kodeks cywilny*), Polish typographic conventions (`babel-polish`), and Polish currency notation (`zł`).
+
 The project pairs **Python (pandas)** for data extraction, LaTeX character escaping, and currency formatting with the **LaTeX (pdflatex)** typesetting engine to achieve consistent, professional legal document layouts.
 
 ---
